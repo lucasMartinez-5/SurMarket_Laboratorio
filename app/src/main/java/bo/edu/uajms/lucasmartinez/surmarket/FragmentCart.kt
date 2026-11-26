@@ -1,6 +1,5 @@
 package bo.edu.uajms.lucasmartinez.surmarket
 
-import android.graphics.Typeface
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -8,25 +7,26 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.core.content.ContextCompat
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import bo.edu.uajms.lucasmartinez.surmarket.models.CartItem
+import java.util.Locale
 
 class FragmentCart : Fragment() {
-    /*
-    private lateinit var LNL_FRGCart_NavHome: LinearLayout
-    private lateinit var LNL_FRGCart_NavCart: LinearLayout
-    private lateinit var LNL_FRGCart_NavProfile: LinearLayout
-    private lateinit var IMV_FRGCart_NavHome: ImageView
-    private lateinit var TXV_FRGCart_NavHome: TextView
-    private lateinit var IMV_FRGCart_NavCart: ImageView
-    private lateinit var TXV_FRGCart_NavCart: TextView
-    private lateinit var IMV_FRGCart_NavProfile: ImageView
-    private lateinit var TXV_FRGCart_NavProfile: TextView
 
-     */
     private lateinit var IMV_FRGCart_Back: ImageView
+    private lateinit var LNL_FRGCart_ClearCart: LinearLayout
+    private lateinit var RCV_FRGCart_ProductsList: RecyclerView
+    private lateinit var TXV_FRGCart_Subtotal: TextView
+    private lateinit var TXV_FRGCart_Shipping: TextView
+    private lateinit var TXV_FRGCart_Total: TextView
+    private lateinit var BTN_FRGCart_Checkout: View
 
+    private lateinit var adapterCart: AdapterCart
+    private val listaCartItems = mutableListOf<CartItem>()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -39,64 +39,115 @@ class FragmentCart : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         initializeViews(view)
-        configureNavigationState()
+        configureRecyclerView()
         configureListeners()
+        loadSampleCartItems()
     }
 
     private fun initializeViews(view: View) {
-        /*
-        LNL_FRGCart_NavHome = view.findViewById(R.id.LNL_FRGCart_NavHome)
-        LNL_FRGCart_NavCart = view.findViewById(R.id.LNL_FRGCart_NavCart)
-        LNL_FRGCart_NavProfile = view.findViewById(R.id.LNL_FRGCart_NavProfile)
-        IMV_FRGCart_NavHome = view.findViewById(R.id.IMV_FRGCart_NavHome)
-        TXV_FRGCart_NavHome = view.findViewById(R.id.TXV_FRGCart_NavHome)
-        IMV_FRGCart_NavCart = view.findViewById(R.id.IMV_FRGCart_NavCart)
-        TXV_FRGCart_NavCart = view.findViewById(R.id.TXV_FRGCart_NavCart)
-        IMV_FRGCart_NavProfile = view.findViewById(R.id.IMV_FRGCart_NavProfile)
-        TXV_FRGCart_NavProfile = view.findViewById(R.id.TXV_FRGCart_NavProfile)
-        */
         IMV_FRGCart_Back = view.findViewById(R.id.IMV_FRGCart_Back)
-
-
+        LNL_FRGCart_ClearCart = view.findViewById(R.id.LNL_FRGCart_ClearCart)
+        RCV_FRGCart_ProductsList = view.findViewById(R.id.RCV_FRGCart_ProductsList)
+        TXV_FRGCart_Subtotal = view.findViewById(R.id.TXV_FRGCart_Subtotal)
+        TXV_FRGCart_Shipping = view.findViewById(R.id.TXV_FRGCart_Shipping)
+        TXV_FRGCart_Total = view.findViewById(R.id.TXV_FRGCart_Total)
+        BTN_FRGCart_Checkout = view.findViewById(R.id.BTN_FRGCart_Checkout)
     }
 
-    private fun configureNavigationState() {
-        /*
-        val colorActive = ContextCompat.getColor(requireContext(), R.color.navActive)
-        val colorInactive = ContextCompat.getColor(requireContext(), R.color.navInactive)
-
-        // Home (Inactive)
-        IMV_FRGCart_NavHome.setColorFilter(colorInactive)
-        TXV_FRGCart_NavHome.setTextColor(colorInactive)
-        TXV_FRGCart_NavHome.setTypeface(null, Typeface.NORMAL)
-
-        // Cart (Active)
-        IMV_FRGCart_NavCart.setColorFilter(colorActive)
-        TXV_FRGCart_NavCart.setTextColor(colorActive)
-        TXV_FRGCart_NavCart.setTypeface(null, Typeface.BOLD)
-
-        // Profile (Inactive)
-        IMV_FRGCart_NavProfile.setColorFilter(colorInactive)
-        TXV_FRGCart_NavProfile.setTextColor(colorInactive)
-        TXV_FRGCart_NavProfile.setTypeface(null, Typeface.NORMAL)
-         */
-
+    private fun configureRecyclerView() {
+        adapterCart = AdapterCart(
+            cartItems = listaCartItems,
+            onPlusClicked = { item ->
+                item.quantity += 1
+                adapterCart.notifyDataChanged()
+                updateCartTotals()
+                Toast.makeText(requireContext(), "MAS", Toast.LENGTH_SHORT).show()
+            },
+            onMinusClicked = { item ->
+                if (item.quantity > 1) {
+                    item.quantity -= 1
+                    adapterCart.notifyDataChanged()
+                    updateCartTotals()
+                }
+                Toast.makeText(requireContext(), "MENOS", Toast.LENGTH_SHORT).show()
+            },
+            onDeleteClicked = { item ->
+                listaCartItems.remove(item)
+                adapterCart.notifyDataChanged()
+                updateCartTotals()
+                Toast.makeText(
+                    requireContext(),
+                    "${item.name} eliminado del carrito",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        )
+        RCV_FRGCart_ProductsList.apply {
+            layoutManager = LinearLayoutManager(requireContext())
+            adapter = adapterCart
+        }
     }
 
     private fun configureListeners() {
-        /*
-        LNL_FRGCart_NavHome.setOnClickListener {
-            findNavController().navigate(R.id.action_cart_to_products_list)
-        }
-        LNL_FRGCart_NavProfile.setOnClickListener {
-            findNavController().navigate(R.id.action_cart_to_profile)
-        }
-        IMV_FRGCart_Back.setOnClickListener {
-            findNavController().navigate(R.id.action_cart_to_products_list)
-        }
-         */
         IMV_FRGCart_Back.setOnClickListener {
             findNavController().popBackStack()
         }
+
+        LNL_FRGCart_ClearCart.setOnClickListener {
+            if (listaCartItems.isNotEmpty()) {
+                listaCartItems.clear()
+                adapterCart.notifyDataChanged()
+                updateCartTotals()
+                Toast.makeText(
+                    requireContext(),
+                    "Carrito vaciado",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+
+        BTN_FRGCart_Checkout.setOnClickListener {
+            Toast.makeText(requireContext(), "GRACIAS POR SU COMPRA", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun loadSampleCartItems() {
+        val sampleItems = listOf(
+            CartItem(
+                id = 1,
+                name = "Té Verde Mate",
+                unitPrice = 4.99,
+                quantity = 1,
+                category = "Infusiones"
+            ),
+            CartItem(
+                id = 2,
+                name = "Fideo",
+                unitPrice = 2.50,
+                quantity = 2,
+                category = "Alimentos"
+            ),
+            CartItem(
+                id = 3,
+                name = "Dulce de Leche",
+                unitPrice = 3.75,
+                quantity = 1,
+                category = "Lácteos"
+            )
+        )
+        listaCartItems.clear()
+        listaCartItems.addAll(sampleItems)
+        adapterCart.notifyDataChanged()
+        updateCartTotals()
+    }
+
+    private fun updateCartTotals() {
+        val subtotal = listaCartItems.sumOf { it.totalPrice }
+        val shipping = if (listaCartItems.isNotEmpty()) 0.00 else 0.00
+        val total = subtotal + shipping
+
+        TXV_FRGCart_Subtotal.text = String.format(Locale.US, "%.2f Bs.", subtotal)
+        TXV_FRGCart_Shipping.text = String.format(Locale.US, "%.2f Bs.", shipping)
+        TXV_FRGCart_Total.text = String.format(Locale.US, "%.2f Bs.", total)
     }
 }

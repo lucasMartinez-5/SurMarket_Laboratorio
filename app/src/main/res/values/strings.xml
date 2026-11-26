@@ -78,17 +78,20 @@
     <string name="profile">Perfil</string>
 
     <!-- Cart Strings -->
-    <string name="labelCartFragment">Carrito</string>
+    <string name="labelCartFragment">Carrito de Compras</string>
+    <string name="cart_title">Carrito de Compras</string>
+    <string name="cart_clear">Vaciar</string>
     <string name="cart_empty">Tu carrito está vacío</string>
-    <string name="cart_subtotal">Subtotal</string>
-    <string name="cart_total">Total</string>
-    <string name="cart_checkout">Proceder al Pago</string>
-    <string name="cart_item1_name">Polera Casual Urbana</string>
-    <string name="cart_item1_category">Categoría: Ropa de Varón</string>
-    <string name="cart_item1_price">Bs. 120.00</string>
-    <string name="cart_item2_name">Zapatillas Deportivas</string>
-    <string name="cart_item2_category">Categoría: Calzados</string>
-    <string name="cart_item2_price">Bs. 250.00</string>
-    <string name="cart_total_price">Bs. 370.00</string>
+    <string name="cart_subtotal">Subtotal:</string>
+    <string name="cart_shipping">Envío:</string>
+    <string name="cart_total">Total:</string>
+    <string name="cart_checkout">Finalizar Compra</string>
+    <string name="cart_item1_name">Té Verde Mate</string>
+    <string name="cart_item1_category">Categoría: Infusiones</string>
+    <string name="cart_item1_price">4.99 Bs.</string>
+    <string name="cart_item2_name">Fideo</string>
+    <string name="cart_item2_category">Categoría: Alimentos</string>
+    <string name="cart_item2_price">2.50 Bs.</string>
+    <string name="cart_total_price">13.74 Bs.</string>
     <string name="delete">Eliminar</string>
 </resources>

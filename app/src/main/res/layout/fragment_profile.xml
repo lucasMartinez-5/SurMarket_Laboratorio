@@ -55,10 +55,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/FRGMarginTop"
             android:layout_marginBottom="12dp"
             app:cardBackgroundColor="@color/white"
             app:cardCornerRadius="16dp"
+
             app:cardElevation="3dp">
 
             <LinearLayout
@@ -66,7 +67,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
-                android:paddingVertical="20dp">
+                android:paddingVertical="20dp"
+                >
 
                 <ImageView
                     android:id="@+id/IMV_FRGProfile_Avatar"

@@ -36,4 +36,5 @@
     <dimen name="chip_margin_end">8dp</dimen>
     <dimen name="FRGButtonTextSize">16sp</dimen>
     <dimen name="FRGMarginTopProfile">50dp</dimen>
+    <dimen name="FRGMarginTopCien">100dp</dimen>
 </resources>

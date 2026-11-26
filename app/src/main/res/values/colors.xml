@@ -17,4 +17,7 @@
     <color name="btnChangePasswordBg">#EEF2F6</color>
     <color name="navActive">#1E293B</color>
     <color name="navInactive">#94A3B8</color>
+    <color name="primaryBlue">#0066FF</color>
+    <color name="summaryBg">#F6F8FB</color>
+    <color name="qtyBg">#F1F5F9</color>
 </resources>
